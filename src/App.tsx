@@ -1587,7 +1587,7 @@ const ContactSection = ({ isDark, onTriggerLinkNotice }) => {
   };
 
   const validateForm = () => {
-    const newErrors = {};
+    const newErrors: Record<string, string> = {};
     if (!formData.name.trim() || formData.name.trim().length < 2) {
       newErrors.name = 'Please enter your full name (at least 2 characters).';
     }
@@ -1854,7 +1854,7 @@ const ContactSection = ({ isDark, onTriggerLinkNotice }) => {
                     type="text"
                     value={formData.name}
                     onChange={(e) => handleChange('name', e.target.value)}
-                    placeholder="Recruiter / Hiring Manager"
+                    placeholder="Your full name"
                     aria-invalid={Boolean(errors.name)}
                     className={`w-full px-4 py-3 rounded-xl border text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 ${
                       isDark
@@ -1913,7 +1913,7 @@ const ContactSection = ({ isDark, onTriggerLinkNotice }) => {
                   type="text"
                   value={formData.subject}
                   onChange={(e) => handleChange('subject', e.target.value)}
-                  placeholder="Full Stack Developer Opportunity"
+                  placeholder=" "
                   aria-invalid={Boolean(errors.subject)}
                   className={`w-full px-4 py-3 rounded-xl border text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 ${
                     isDark
@@ -1942,7 +1942,7 @@ const ContactSection = ({ isDark, onTriggerLinkNotice }) => {
                   rows={4}
                   value={formData.message}
                   onChange={(e) => handleChange('message', e.target.value)}
-                  placeholder="Hi Sarthak, we reviewed your MERN projects and would love to discuss an entry-level developer role..."
+                  placeholder=" "
                   aria-invalid={Boolean(errors.message)}
                   className={`w-full px-4 py-3 rounded-xl border text-sm transition-colors resize-none focus:outline-none focus:ring-2 focus:ring-blue-500 ${
                     isDark
@@ -2332,8 +2332,8 @@ export default function App() {
       </svg>
     `.trim();
     const link =
-      document.querySelector("link[rel*='icon']") ||
-      document.createElement('link');
+  document.querySelector<HTMLLinkElement>("link[rel*='icon']") ||
+  document.createElement('link');
     link.type = 'image/svg+xml';
     link.rel = 'icon';
     link.href = `data:image/svg+xml,${encodeURIComponent(svgFavicon)}`;
@@ -2401,11 +2401,10 @@ export default function App() {
         />
         <EducationSection isDark={isDark} />
         <CertificationsSection isDark={isDark} />
-        <ContactSection isDark={isDark} />
+        <ContactSection isDark={isDark} onTriggerLinkNotice={triggerLinkNotice} />
       </main>
 
-      <Footer isDark={isDark} />
-
+      <Footer isDark={isDark} onTriggerLinkNotice={triggerLinkNotice} />
       <ResumeModal
         isOpen={resumeModalOpen}
         onClose={() => setResumeModalOpen(false)}

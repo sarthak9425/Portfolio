@@ -1444,16 +1444,7 @@ const EducationSection = ({ isDark }) => {
                       isDark ? 'text-zinc-300' : 'text-slate-700'
                     }`}
                   >
-                    <AutoWriteText
-                      phrases={[
-                        edu.institution,
-                        `${edu.degree} • ${edu.period}`,
-                        `${edu.scoreLabel}: ${edu.scoreValue}`
-                      ]}
-                      typingSpeed={50}
-                      deletingSpeed={25}
-                      pauseDuration={2000}
-                    />
+                    {edu.institution}
                   </p>
                 </div>
 
